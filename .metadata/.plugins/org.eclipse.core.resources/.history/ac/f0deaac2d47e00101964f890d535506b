@@ -1,0 +1,52 @@
+package com.ashish.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
+
+import com.ashish.models.Computer;
+import com.ashish.models.GSession;
+import com.ashish.models.Users;
+import com.ashish.myResponseWrapper.MyResponseWrapper;
+import com.ashish.repositories.CompterRepository;
+import com.ashish.repositories.GSessionRepositories;
+import com.ashish.repositories.UserRepository;
+
+@Service
+public class GSessionServices {
+	
+	@Autowired
+	GSessionRepositories gSessionRepositories;
+	
+	@Autowired
+    private UserRepository userRepo;
+
+    @Autowired
+    private CompterRepository computerRepo;
+	
+	
+	@Autowired
+	MyResponseWrapper responseWrapper;
+	
+	public GSession saveSession(GSession gSession){
+		try {
+			// Fetch user by name
+	        String username = gSession.getUser().getName();
+	        Users user = userRepo.findByName(username)
+	                .orElseThrow(() -> new RuntimeException("User not found: " + username));
+
+	        // Fetch computer by name
+	        String computerName = gSession.getComputer().getName();
+	        Computer computer = computerRepo.findByName(computerName)
+	                .orElseThrow(() -> new RuntimeException("Computer not found: " + computerName));
+					
+			gSession.setUser(user);
+			gSession.setComputer(computer);
+			return gSessionRepositories.save(gSession);
+			
+		}catch (DataIntegrityViolationException ex) {
+			throw new RuntimeException("This computer is already booked for the selected time slot.");
+		}
+	}
+
+}

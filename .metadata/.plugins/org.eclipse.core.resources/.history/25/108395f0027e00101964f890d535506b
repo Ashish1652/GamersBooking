@@ -1,0 +1,29 @@
+package com.ashish.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
+
+import com.ashish.models.GSession;
+import com.ashish.myResponseWrapper.MyResponseWrapper;
+import com.ashish.repositories.GSessionRepositories;
+
+@Service
+public class GSessionServices {
+	
+	@Autowired
+	GSessionRepositories gSessionRepositories;
+	
+	@Autowired
+	MyResponseWrapper responseWrapper;
+	
+	public GSession saveSession(GSession gSession){
+		try {
+			return gSessionRepositories.save(gSession);
+			
+		}catch (DataIntegrityViolationException ex) {
+			throw new RuntimeException("This computer is already booked for the selected time slot.");
+		}
+	}
+
+}

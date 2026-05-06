@@ -1,0 +1,137 @@
+/* navbar bg-color set */
+.black{
+    background-color: black;
+}
+
+
+/* set body bg  */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background-color: black;
+}
+
+.card-img{
+   height:  40rem;
+}
+
+
+
+/* infocard */
+.infoimg{
+  height: 42rem;
+  padding: auto;
+  
+}
+.infoLogo{
+  height: 30rem;
+  width: auto;
+  
+}
+
+
+/* ourCafes */
+
+.ourCafeImg{
+  height: 16rem;
+}
+
+
+/* stepInto */
+.customColor{
+  background: linear-gradient(90deg, rgb(101, 34, 247) 0%,rgb(101, 34, 247) 100%);
+}
+
+
+
+/* signInform */
+
+.SignIn{
+
+  height: 700px;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+}
+.SignForm{
+border: 2px white solid;
+padding: 50px;
+border-radius: 15px;
+margin: 100px;
+margin-right: 65px;
+
+background: rgba(255, 255, 255, 0.1);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+}
+
+
+
+/* logIn */
+  
+.login{
+    /* background: linear-gradient(to right, #c31432, #240b36); */
+    /* background: linear-gradient(to right, #0f2027, #203a43, #2c5364); */
+    /* background: linear-gradient(to right, #8e0e00, #1f1c18); */
+    /* background:  linear-gradient(to right, #870000, #190a05;   */
+    height:600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.logForm{
+  border: 2px white solid;
+  padding: 50px;
+  border-radius: 15px;
+  margin: 100px;
+  margin-right: 65px;
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Footer */
+
+footer{
+  background: linear-gradient(to right, #200122, #6f0000);
+  background: black;
+  border: 1px white  solid;
+  border-radius: 10px;
+   margin-top: 5px;
+  
+}
+
+
+/* games carousal */
+.carousel-item .cards {
+    height: 100%;
+  }
+.carousel-inner {
+  }
+.cards img {
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+.carl-img{
+
+  max-height: 450px;
+}
+
+
+/* Actiongames */
+.gallery-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+.cards {
+    border: 20pt;
+    transition: transform 0.2s;
+  }
+.cards:hover {
+    transform: scale(1.03);
+  }

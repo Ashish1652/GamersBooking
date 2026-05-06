@@ -1,0 +1,5 @@
+package com.ashish.config;
+
+public class WebConfig {
+
+}
